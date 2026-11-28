@@ -444,18 +444,5 @@ window.CONCERTS = [
     "title_he": "בומבראס",
     "project_he": "בומבראס",
     "city_he": "קיבוץ גת"
-  },
-  {
-    "date": "2026-08-27",
-    "time": "",
-    "title": "Rotem Cohen",
-    "project": "",
-    "venue": "",
-    "city": "Yokneam",
-    "tickets": "",
-    "info": "",
-    "note": "",
-    "title_he": "רותם כהן",
-    "city_he": "יקנעם"
   }
 ];

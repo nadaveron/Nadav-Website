@@ -416,33 +416,5 @@ window.CONCERTS = [
     "note": "",
     "title_he": "האנסמבל של איתי ארמון",
     "city_he": "גן שומרון"
-  },
-  {
-    "date": "2026-08-28",
-    "time": "",
-    "title": "Bombaras",
-    "project": "Bombaras",
-    "venue": "HaMigdalor",
-    "city": "",
-    "tickets": "",
-    "info": "",
-    "note": "",
-    "title_he": "בומבראס",
-    "project_he": "בומבראס",
-    "venue_he": "המגדלור"
-  },
-  {
-    "date": "2026-08-28",
-    "time": "",
-    "title": "Bombaras",
-    "project": "Bombaras",
-    "venue": "",
-    "city": "Kibbutz Gat",
-    "tickets": "",
-    "info": "",
-    "note": "",
-    "title_he": "בומבראס",
-    "project_he": "בומבראס",
-    "city_he": "קיבוץ גת"
   }
 ];

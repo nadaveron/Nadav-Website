@@ -133,6 +133,18 @@ window.CONCERTS = [
     "title_he": "האנסמבל של איתי ארמון"
   },
   {
+    "date": "2026-12-07",
+    "time": "",
+    "title": "Itai Armon Ensemble",
+    "project": "",
+    "venue": "",
+    "city": "",
+    "tickets": "",
+    "info": "",
+    "note": "",
+    "title_he": "האנסמבל של איתי ארמון"
+  },
+  {
     "date": "2026-11-15",
     "time": "",
     "title": "Kululam",
@@ -403,18 +415,5 @@ window.CONCERTS = [
     "note": "",
     "title_he": "האנסמבל של איתי ארמון",
     "city_he": "נתניה"
-  },
-  {
-    "date": "2026-08-29",
-    "time": "",
-    "title": "Itai Armon Ensemble",
-    "project": "",
-    "venue": "",
-    "city": "Gan Shomron",
-    "tickets": "",
-    "info": "",
-    "note": "",
-    "title_he": "האנסמבל של איתי ארמון",
-    "city_he": "גן שומרון"
   }
 ];

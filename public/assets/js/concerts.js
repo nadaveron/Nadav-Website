@@ -402,18 +402,5 @@ window.CONCERTS = [
     "note": "",
     "title_he": "סליחות עם אנסמבל נוריא",
     "title_es": "Selijot con Nuria Ensemble"
-  },
-  {
-    "date": "2026-09-03",
-    "time": "",
-    "title": "Itai Armon Ensemble",
-    "project": "",
-    "venue": "",
-    "city": "Netanya",
-    "tickets": "",
-    "info": "",
-    "note": "",
-    "title_he": "האנסמבל של איתי ארמון",
-    "city_he": "נתניה"
   }
 ];

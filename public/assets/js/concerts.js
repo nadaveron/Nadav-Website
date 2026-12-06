@@ -389,18 +389,5 @@ window.CONCERTS = [
     "note": "",
     "title_he": "אירוע פרטי",
     "title_es": "Evento privado"
-  },
-  {
-    "date": "2026-09-04",
-    "time": "",
-    "title": "Selichot with Nuria Ensemble",
-    "project": "",
-    "venue": "",
-    "city": "",
-    "tickets": "",
-    "info": "",
-    "note": "",
-    "title_he": "סליחות עם אנסמבל נוריא",
-    "title_es": "Selijot con Nuria Ensemble"
   }
 ];

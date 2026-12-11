@@ -376,18 +376,5 @@ window.CONCERTS = [
     "note": "",
     "title_he": "בומבראס",
     "project_he": "בומבראס"
-  },
-  {
-    "date": "2026-09-09",
-    "time": "",
-    "title": "Private event",
-    "project": "",
-    "venue": "",
-    "city": "",
-    "tickets": "",
-    "info": "",
-    "note": "",
-    "title_he": "אירוע פרטי",
-    "title_es": "Evento privado"
   }
 ];

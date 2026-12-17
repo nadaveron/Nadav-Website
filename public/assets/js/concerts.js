@@ -363,18 +363,5 @@ window.CONCERTS = [
     "note_he": "השקת אלבום",
     "title_es": "David Lavi y Tamar Philosof",
     "note_es": "Lanzamiento del álbum"
-  },
-  {
-    "date": "2026-09-15",
-    "time": "",
-    "title": "Bombaras",
-    "project": "Bombaras",
-    "venue": "",
-    "city": "",
-    "tickets": "",
-    "info": "",
-    "note": "",
-    "title_he": "בומבראס",
-    "project_he": "בומבראס"
   }
 ];

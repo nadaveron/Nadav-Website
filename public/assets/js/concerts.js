@@ -348,20 +348,5 @@ window.CONCERTS = [
     "note": "",
     "title_he": "האנסמבל של איתי ארמון",
     "city_he": "תל אביב"
-  },
-  {
-    "date": "2026-09-16",
-    "time": "",
-    "title": "David Lavi & Tamar Philosof",
-    "project": "",
-    "venue": "",
-    "city": "",
-    "tickets": "",
-    "info": "",
-    "note": "Album launch",
-    "title_he": "דוד לביא ותמר פילוסוף",
-    "note_he": "השקת אלבום",
-    "title_es": "David Lavi y Tamar Philosof",
-    "note_es": "Lanzamiento del álbum"
   }
 ];

@@ -335,18 +335,5 @@ window.CONCERTS = [
     "note": "",
     "title_he": "האנסמבל של איתי ארמון",
     "city_he": "ממשית"
-  },
-  {
-    "date": "2026-09-23",
-    "time": "",
-    "title": "Itai Armon Ensemble",
-    "project": "",
-    "venue": "",
-    "city": "Tel Aviv",
-    "tickets": "",
-    "info": "",
-    "note": "",
-    "title_he": "האנסמבל של איתי ארמון",
-    "city_he": "תל אביב"
   }
 ];

@@ -126,6 +126,12 @@ main{padding-block:24px 26px}
 .dsel .now{border-color:var(--tan);border-width:2px}
 .dsel button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}.dsel button[aria-pressed=true] small{color:var(--gold)}
 #plan p{margin-top:10px;color:var(--mute);font-size:16px}
+.ost{margin-bottom:14px}.ost.on{background:var(--warm);border-radius:14px;padding:10px 14px}
+.ost,.ost label{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}.ost label{flex:1 1 210px;font-weight:600}
+.ost select{flex:1 1 150px;min-height:46px;padding:6px 12px;border:1.5px solid var(--tan);border-radius:12px;background:#fff;color:var(--txt);font:600 17px var(--text)}
+.ost p{flex-basis:100%;color:var(--mute);font-size:16px}
+#ostx.on{padding:8px 10px}#ostx label span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#ostx p{display:none}
+#ostb{margin-bottom:10px}#ostnote{color:var(--mute);font-size:16px;margin-bottom:18px}
 .rh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:5px}
 .out{border:0;color:var(--mute);font-size:15px;padding:0 10px;flex:none;margin-inline-end:-10px}
 .store{background:var(--warm);border-radius:16px;padding:16px 18px 6px;margin-top:36px}
@@ -140,6 +146,7 @@ main{padding-block:24px 26px}
 .cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
 .cell{display:grid;align-content:space-between;gap:3px;text-align:start;padding:8px 11px;min-height:78px;background:#fff;border:1.5px solid var(--rule);border-radius:14px;line-height:1.2;font-size:15px;color:var(--txt);box-shadow:0 2px 0 var(--rule)}
 .cell .num{font-size:28px;line-height:1;color:#b3a18c}
+.cell small{font-size:14px;color:var(--mute)}.cell.has small{color:#4d2f10}
 .cell em{font-style:normal;font-weight:700;color:var(--link)}
 .cell.has{background:var(--gold);border-color:var(--tan);box-shadow:0 2px 0 var(--tan)}.cell.has .num{color:var(--txt)}.cell.has em{color:#4d2f10}
 @media(hover:hover){.cell.has:hover{background:#dcb887}}
@@ -149,7 +156,7 @@ main{padding-block:24px 26px}
 @media(min-width:960px){main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px;align-items:start}#ex{position:sticky;top:14px;max-height:calc(100dvh - 160px);overflow:auto;padding:4px;scrollbar-color:var(--tan) transparent}#back{display:none}}
 </style>
 <main class="wrap">
-<div id="left"><section id="hw" hidden></section><section id="plan" aria-label="הרשימה שלי"></section><section id="board" aria-label="לוח התרגילים"></section></div>
+<div id="left"><section id="hw" hidden></section><section id="plan" aria-label="הרשימה שלי"></section><div class="ost" id="ostb"></div><p id="ostnote" hidden></p><section id="board" aria-label="לוח התרגילים"></section></div>
 
 <style>
 #back{margin-bottom:10px}
@@ -168,6 +175,7 @@ main{padding-block:24px 26px}
 .staff .lab{fill:#7d5122}
 .staff .tup{font-style:italic}
 .staff .col{fill:none}.staff .on .col{fill:#f0c07a}.staff .on text{fill:#15100b}
+.staff .rest{opacity:.55}
 .staff.inf .bt{opacity:.3;cursor:pointer}.staff.inf .bt.cs{opacity:1}
 .key{margin:10px 0 24px;font-size:15px;color:var(--mute)}.key b{color:var(--txt)}.key b:nth-of-type(2){color:#b34700}
 #hwbox{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;background:var(--warm);border-radius:14px;padding:10px 14px;margin-bottom:24px}
@@ -192,10 +200,11 @@ summary{min-height:46px;display:flex;align-items:center;color:var(--link);font-w
   <div id="vars" role="group" aria-label="וריאציות"></div>
   <p id="vdesc"></p>
   <div id="reps" role="group" aria-label="חזרות על כל שלב"><span>חזרות על כל שלב</span><button type="button" data-r="1">1</button><button type="button" data-r="2">2</button><button type="button" data-r="4">4</button><button type="button" data-r="8">8</button><button type="button" data-r="99" aria-label="אינסוף">∞</button></div>
+  <div class="ost" id="ostx"></div>
   <div class="staff" id="staff"></div>
   <p class="key"><b>R</b> ימין, <b>L</b> שמאל, <b>B</b> בס. אותיות קטנות הן תווי חן.</p>
   <div id="hwbox"></div>
-  <h3>ההתקדמות</h3>
+  <h3 id="ptit">ההתקדמות</h3>
   <p id="none">עוד לא נרשם טמפו לתרגיל הזה. מוצאים טמפו שבו הכול נקי, ולוחצים על הכפתור הכהה למטה.</p>
   <div id="prog">
     <div class="figs"><div><span class="num" id="fb"></span>שיא</div><div><span class="num" id="fl"></span>פעם אחרונה</div><div><span class="num" id="ff"></span>בהתחלה</div></div>
@@ -226,8 +235,15 @@ summary{min-height:46px;display:flex;align-items:center;color:var(--link);font-w
 .acts button[aria-pressed=false]{text-decoration:line-through;color:var(--mute)}
 .acts #save{flex:1;background:var(--deep);border-color:var(--deep);color:#fff;font-weight:700;font-size:18px;min-height:50px;text-decoration:none}
 @media(hover:hover){.acts #save:hover{background:#44290f}}
-@media(max-width:959px){body:not(.open) .acts,body:not(.open) #stage{display:none}}
-@media(min-width:960px){#dock .wrap{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr)}.mid{display:grid;gap:4px}.acts{grid-column:auto}#stage{justify-content:center}}
+#tmix[aria-expanded=true]{border-color:var(--deep);box-shadow:inset 0 0 0 1px var(--deep);color:var(--deep)}
+#mixer{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px;padding-top:8px;margin-top:3px;border-top:1px solid var(--rule)}
+#mixer label{display:grid;grid-template-columns:1fr auto;font-weight:600;line-height:1.2}
+#mixer .num{color:var(--link)}
+#mixer input{grid-column:1/-1;width:100%;height:34px;min-height:0;padding:0;border:0;margin:0;background:none;accent-color:var(--link);direction:ltr}
+#mixer .off span,#mixer .off input{opacity:.45}
+#mixer button{grid-column:1/-1;justify-self:start;border:0;background:none;padding-inline:0;text-decoration:underline}
+@media(max-width:959px){.acts{flex-wrap:wrap;gap:6px}.acts button{flex:1 1 auto;padding-inline:4px;font-size:16px}.acts #save{flex-basis:100%}body:not(.open) .acts,body:not(.open) #stage,body:not(.open) #mixer{display:none}}
+@media(min-width:960px){#mixer{grid-template-columns:repeat(4,1fr) auto}#mixer button{grid-column:auto;align-self:end}#dock .wrap{grid-template-columns:auto minmax(0,1fr) auto}#save{padding-inline:22px}.mid{display:grid;gap:4px}.acts{grid-column:auto}#stage{justify-content:center}}
 #toast{position:fixed;inset-inline:16px;bottom:200px;margin-inline:auto;width:fit-content;max-width:calc(100% - 32px);display:flex;align-items:center;gap:6px;background:var(--txt);color:#fff;border-radius:14px;padding:2px 18px;font-weight:600;z-index:6;min-height:48px}
 #toast button{text-decoration:underline;border:0;background:none;color:var(--gold)}
 </style>
@@ -238,7 +254,8 @@ summary{min-height:46px;display:flex;align-items:center;color:var(--link);font-w
     <div class="tempo"><button type="button" data-d="-5" aria-label="פחות 5">−5</button><button type="button" data-d="-1" aria-label="פחות 1">−</button><input id="bpm" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="טמפו, פעימות בדקה"><button type="button" data-d="1" aria-label="עוד 1">+</button><button type="button" data-d="5" aria-label="עוד 5">+5</button><button type="button" id="tap">Tap</button></div>
     <input id="slide" type="range" min="30" max="260" aria-label="טמפו">
   </div>
-  <div class="acts"><button type="button" id="tdrum" aria-pressed="true">תופים</button><button type="button" id="tclick" aria-pressed="true">מטרונום</button><button type="button" id="save"></button></div>
+  <div class="acts"><button type="button" id="tdrum" aria-pressed="true">תופים</button><button type="button" id="tclick" aria-pressed="true">מטרונום</button><button type="button" id="tost" aria-pressed="true" hidden>אוסטינטו</button><button type="button" id="tmix" aria-expanded="false" aria-controls="mixer">מיקסר</button><button type="button" id="save"></button></div>
+  <div id="mixer" role="group" aria-label="מיקסר" hidden></div>
   <div id="stage" hidden><button type="button" data-st="-1">השלב הקודם</button><span id="sname"></span><button type="button" data-st="1" class="go">השלב הבא</button></div>
 </div></div>
 
@@ -266,8 +283,8 @@ dialog textarea{width:100%;height:84px;resize:vertical;margin-bottom:8px}
   <p id="dmsg" role="status"></p>
 </dialog>
 
-<script src="exercises.js?v=186205ad"></script>
-<script src="player.js?v=7c177f44"></script>
-<script src="app.js?v=4c5d231a"></script>
+<script src="exercises.js?v=3240423f"></script>
+<script src="player.js?v=b5f19fc4"></script>
+<script src="app.js?v=92877875"></script>
 </body>
 </html>

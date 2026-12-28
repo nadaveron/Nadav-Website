@@ -1,5 +1,5 @@
 /* עובד גם בלי רשת: מגיש את האפליקציה מהמטמון ומעדכן אותה ברקע. נתונים לא נשמרים כאן. */
-const C='drums-2', CORE=['./','exercises.js','player.js','app.js','kit3.js','img/mark.webp','fonts/shofar-hebrew-regular.woff2','fonts/shofar-hebrew-demibold.woff2'];
+const C='drums-e6b18d83a6', CORE=['./','v/exercises.8f55724d4b.js','v/player.bd3b683c87.js','v/app.b5d6aafd30.js','kit3.js','img/mark.webp','fonts/shofar-hebrew-regular.woff2','fonts/shofar-hebrew-demibold.woff2'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('drums-')&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

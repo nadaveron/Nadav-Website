@@ -56,7 +56,7 @@ the phone's home screen, works offline, and needs no account: each student has a
 ```
 public/drums/exercises.js        every rudiment and variation (ids are the keys of saved logs: never rename)
 public/drums/player.js           notation, mixer channels, metronome
-public/drums/kit.js              recorded drum kit (Virtuosity Drums, CC0); rename the file if the recordings change
+public/drums/kit3.js             recorded drum kit (Virtuosity Drums, CC0), the bass drum is built in player.js; rename the file if the recordings change
 public/drums/app.js              the journal, personal lists, teacher screen, sync
 functions/drums/api/[[path]].js  the server (Cloudflare Pages Function)
 ```

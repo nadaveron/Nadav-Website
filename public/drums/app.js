@@ -154,16 +154,21 @@ let taps=[];$('tap').onclick=()=>{const n=performance.now();if(taps.length&&n-ta
 /* מיקסר: עוצמה לכל ערוץ, נשמרת במכשיר. הכפתורים משתיקים, והזזת מחוון של ערוץ מושתק מחזירה אותו */
 const CH={d:['תופים','d'],c:['מטרונום','c'],b:['בס ברגל','o'],p:['הייהט ברגל','o']}, TG={d:'tdrum',c:'tclick',o:'tost'};
 (ls.get('drums.mix')||'').split(',').forEach((v,i)=>{if(/^\d+$/.test(v)&&+v<=100)mix[Object.keys(CH)[i]]=+v});
+/* צליל הבס: מחווני כיוון, רק ביומן של נדב בתוך Claude */
+const TN={dep:'עומק',len:'אורך',att:'נקישה'}, tuner=()=>role==='local';
+if(tuner())(ls.get('drums.tone')||'').split(',').forEach((v,i)=>{if(/^\d+$/.test(v)&&+v<=100)bassTone[Object.keys(TN)[i]]=+v});
 function mute(k,on){snd[k]=on;$(TG[k]).setAttribute('aria-pressed',on);level();mixUI()}
 function mixUI(){if($('mixer').hidden)return;const l=Object.keys(CH).filter(k=>CH[k][1]!=='o'||ost),id=l.join();
-  if($('mixer').dataset.v!==id){$('mixer').dataset.v=id;$('mixer').innerHTML=l.map(k=>`<label data-c="${k}"><span>${CH[k][0]}</span><b class="num"></b><input type="range" min="0" max="100" data-c="${k}"></label>`).join('')+'<button type="button">איזון רגיל</button>'}
-  $('mixer').querySelectorAll('label').forEach(x=>{const k=x.dataset.c,i=x.querySelector('input');if(+i.value!==mix[k])i.value=mix[k];x.querySelector('b').textContent=mix[k];x.classList.toggle('off',!snd[CH[k][1]])});
-  $('mixer').querySelector('button').hidden=l.every(k=>mix[k]===MIX0[k])}
+  if($('mixer').dataset.v!==id){$('mixer').dataset.v=id;$('mixer').innerHTML=l.map(k=>`<label data-c="${k}"><span>${CH[k][0]}</span><b class="num"></b><input type="range" min="0" max="100" data-c="${k}"></label>`).join('')+(tuner()?'<h3>צליל הבס</h3><div class="tone">'+Object.keys(TN).map(k=>`<label data-t="${k}"><span>${TN[k]}</span><b class="num"></b><input type="range" min="0" max="100" data-t="${k}"></label>`).join('')+'</div>':'')+'<button type="button">איזון רגיל</button>'}
+  $('mixer').querySelectorAll('[data-t] input').forEach(i=>{const k=i.dataset.t;if(+i.value!==bassTone[k])i.value=bassTone[k];i.previousElementSibling.textContent=bassTone[k]});
+  $('mixer').querySelectorAll('label[data-c]').forEach(x=>{const k=x.dataset.c,i=x.querySelector('input');if(+i.value!==mix[k])i.value=mix[k];x.querySelector('b').textContent=mix[k];x.classList.toggle('off',!snd[CH[k][1]])});
+  $('mixer').querySelector('button').hidden=l.every(k=>mix[k]===MIX0[k])&&(!tuner()||Object.keys(TN).every(k=>bassTone[k]===TONE0[k]))}
 const mixSet=()=>{ls.set('drums.mix',Object.keys(CH).map(k=>mix[k]).join());level();mixUI()};
 for(const k in TG)$(TG[k]).onclick=()=>mute(k,!snd[k]);
 $('tmix').onclick=()=>{const o=$('mixer').hidden;$('mixer').hidden=!o;$('tmix').setAttribute('aria-expanded',o);mixUI()};
-$('mixer').oninput=e=>{const k=e.target.dataset.c;if(!k)return;mix[k]=+e.target.value;if(!snd[CH[k][1]])mute(CH[k][1],true);mixSet()};
-$('mixer').onclick=e=>{if(e.target.tagName==='BUTTON'){Object.assign(mix,MIX0);mixSet()}};
+const toneSet=()=>{ls.set('drums.tone',Object.keys(TN).map(k=>bassTone[k]).join());kick=null;mixUI()};
+$('mixer').oninput=e=>{const k=e.target.dataset.c,t=e.target.dataset.t;if(t){bassTone[t]=+e.target.value;toneSet()}if(!k)return;mix[k]=+e.target.value;if(!snd[CH[k][1]])mute(CH[k][1],true);mixSet()};
+$('mixer').onclick=e=>{if(e.target.tagName==='BUTTON'){Object.assign(mix,MIX0);mixSet();if(tuner()){Object.assign(bassTone,TONE0);toneSet()}}};
 $('save').onclick=()=>{if(!cur)return;const k=ck(),l=of(k),rec=l.length&&bpm>best(l),was=hwOf(me()).find(h=>h.k===k)?.done,e={k,b:bpm,t:Date.now()};me().e.push(e);redo();
   const now=hwOf(me()).find(h=>h.k===k)?.done;toast(now&&!was?'שיעורי הבית בתרגיל הזה הושלמו':rec?`שיא חדש: ${bpm}`:`נרשם ${bpm}`,()=>{drop(eid(e));redo()})};
 $('undo').onclick=()=>{$('toast').hidden=true;last?.()};

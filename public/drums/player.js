@@ -69,24 +69,36 @@ function drawStaff(el,st,names,only){
 /* ---------- צליל ---------- */
 /* ערוצים: d תופים, c מטרונום, b בס של האוסטינטו, p הייהט של האוסטינטו. mix הוא 0 עד 100, ו-70 הוא האיזון הרגיל */
 let ac,out,noise,bus={},kit=null,bpm=60,run=null,timer=0,raf=0,vis=[],lock=null;const snd={d:true,c:true,o:true}, MIX0={d:70,c:70,b:70,p:70}, mix={...MIX0};
-/* kit.js: מערכת אמיתית, Virtuosity Drums, רישיון CC0. לכל צליל כמה הקלטות: [התחלה, אורך] בשניות. S מכה מודגשת, s מכה רכה */
+/* kit3.js: מערכת אמיתית, Virtuosity Drums, רישיון CC0. לכל צליל כמה הקלטות: [התחלה, אורך] בשניות. S מכה מודגשת, s מכה רכה */
 const KIT={S:[[0,.26],[.28,.26],[.56,.26],[.84,.26]],s:[[1.12,.2],[1.34,.2],[1.56,.2],[1.78,.2]],t:[[2.0,.42],[2.44,.42]],f:[[2.88,.55],[3.45,.55]],b:[[4.02,.26],[4.3,.26]],p:[[4.58,.15],[4.75,.15],[4.92,.15],[5.09,.15]],h:[[5.26,.14],[5.42,.14]],c:[[5.58,1.5]]};
 let kitLoad,kitBad=0,kitTry=0;
 /* אם הטעינה נכשלה (רשת חלשה): שלושה ניסיונות נוספים ברקע, ועוד אחד בכל לחיצה על נגן */
-function getKit(){kitBad=0;const n=kitTry++;return kitLoad=new Promise((y,no)=>{const s=document.createElement('script');s.src='kit.js'+(n?'?r='+n:'');s.onload=y;s.onerror=no;document.head.append(s)}).then(()=>new Promise((y,no)=>{
+function getKit(){kitBad=0;const n=kitTry++;return kitLoad=new Promise((y,no)=>{const s=document.createElement('script');s.src='kit3.js'+(n?'?r='+n:'');s.onload=y;s.onerror=no;document.head.append(s)}).then(()=>new Promise((y,no)=>{
   const d=Uint8Array.from(atob(window.KITDATA),c=>c.charCodeAt(0)).buffer,O=window.OfflineAudioContext||window.webkitOfflineAudioContext;window.KITDATA='';new O(1,1,44100).decodeAudioData(d,y,no)?.catch?.(no)})).then(b=>{kit=b}).catch(()=>{kitBad=1;if(n<3)setTimeout(()=>{if(kitBad)getKit()},3000*(n+1))})}
 getKit();
 function audio(){
   if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();
   try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
   /* מגביל עדין רק לשיאים, כדי שהסנר לא ינמיך את הבס וההייהט בכל מכה */
-  const lim=ac.createDynamicsCompressor();lim.threshold.value=-5;lim.knee.value=4;lim.ratio.value=14;lim.attack.value=.001;lim.release.value=.05;
-  out=ac.createGain();out.connect(lim);lim.connect(ac.destination);
+  const lim=ac.createDynamicsCompressor();lim.threshold.value=-3;lim.knee.value=4;lim.ratio.value=14;lim.attack.value=.001;lim.release.value=.05;
+  out=ac.createGain();out.connect(lim);const fin=ac.createGain();fin.gain.value=0.92;lim.connect(fin);fin.connect(ac.destination);
   for(const k in MIX0){bus[k]=ac.createGain();bus[k].connect(out)}level();
   noise=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
 }
 const chOn=k=>k==='b'||k==='p'?snd.o:snd[k];
 function level(){if(ac)for(const k in bus)bus[k].gain.setTargetAtTime(chOn(k)?(mix[k]/70)**2:0,ac.currentTime,.012)}
+/* הבס נבנה כאן: תת-בס עגול ומעליו צלילים עליונים נקיים שדועכים מהר (בלי עיוות), ומתחת לזה מעט מההקלטה. tone: עומק, אורך, נקישה, 0 עד 100 */
+const TONE0={dep:70,len:45,att:15}, bassTone={...TONE0};let kick=null;
+function mkKick(){
+  if(!ac)return;const R=44100,dep=bassTone.dep/100,len=bassTone.len/100,att=bassTone.att/100,n=Math.round(.45*R),y=new Float32Array(n),f0=66-24*dep,tau=.025+.08*len,rec=kit&&kit.getChannelData(0),r0=Math.round(KIT.b[0][0]*kit?.sampleRate);
+  const H=[[1,1,1],[2,0.875-.25*dep,.75],[3,0.525-.15*dep,.6],[4,0.3-.08*dep,.5],[5,0.125-.05*dep,.4]];let ph=0,lp=0,pk=0;
+  for(let i=0;i<n;i++){const t=i/R;ph+=2*Math.PI*f0*(1+(.7+.5*att)*Math.exp(-t/.013))/R;let v=0;
+    for(const[h,a,d]of H)v+=a*Math.sin(h*ph)*Math.exp(-Math.max(0,t-.012)/(tau*d));
+    if(rec&&t<.24)v+=rec[r0+i]*(.5+1.2*att)*Math.exp(-t/(tau*.8));
+    lp+=.12*((Math.random()*2-1)*Math.exp(-t/.004)-lp);v+=lp*att*2.2;
+    y[i]=v*Math.min(1,t/(.0045-.0035*att))*Math.min(1,(n-i)/2000);pk=Math.max(pk,Math.abs(y[i]))}
+  for(let i=0;i<n;i++)y[i]*=.62/pk;kick=ac.createBuffer(1,n,R);kick.getChannelData(0).set(y);
+}
 let to='d';
 function env(t,g,len){const a=ac.createGain();a.gain.setValueAtTime(g,t);a.gain.exponentialRampToValueAtTime(.0008,t+len);a.connect(bus[to]);return a}
 function nz(t,g,len,type,fr){const s=ac.createBufferSource(),f=ac.createBiquadFilter();s.buffer=noise;f.type=type;f.frequency.value=fr;s.connect(f);f.connect(env(t,g,len));s.start(t,Math.random()*.4,len+.02)}
@@ -94,10 +106,11 @@ function tone(t,g,len,f1,f2,type='sine',sw=.06){const o=ac.createOscillator();o.
 /* גיבוי מסונתז, רק אם קובץ ההקלטות לא נטען */
 const VOICE={s:(t,g,h)=>{nz(t,g*.75,.13,'highpass',h==='L'?1500:1800);tone(t,g*.5,.09,h==='L'?250:270,h==='L'?176:188,'triangle')},
   t:(t,g)=>{tone(t,g*1.1,.3,290,178);nz(t,g*.15,.03,'lowpass',2500)},f:(t,g)=>{tone(t,g*1.2,.42,170,94);nz(t,g*.15,.03,'lowpass',1800)},
-  b:(t,g)=>{tone(t,Math.max(g,.75)*1.3,.24,150,50,'sine',.07);nz(t,g*.2,.02,'lowpass',3000)},p:(t,g)=>{nz(t,g*.75,.045,'bandpass',6200);nz(t,g*.35,.02,'highpass',9000);tone(t,g*.12,.03,420,300,'square',.02)},h:(t,g)=>{nz(t,g*.7,g>.8?.1:.05,'highpass',7500);nz(t,g*.25,.03,'bandpass',4200)},c:(t,g)=>{nz(t,g*.5,.9,'highpass',5200);nz(t,g*.3,.25,'bandpass',3400)}};
+  p:(t,g)=>{nz(t,g*.75,.045,'bandpass',6200);nz(t,g*.35,.02,'highpass',9000);tone(t,g*.12,.03,420,300,'square',.02)},h:(t,g)=>{nz(t,g*.7,g>.8?.1:.05,'highpass',7500);nz(t,g*.25,.03,'bandpass',4200)},c:(t,g)=>{nz(t,g*.5,.9,'highpass',5200);nz(t,g*.3,.25,'bandpass',3400)}};
 /* איזון בין ההקלטות עצמן */
-const TRIM={s:1.4,S:1.35,t:1.5,f:1.5,b:1.5,h:.95,c:1.45,p:1.4}, turn={};
+const TRIM={s:1.4,S:1.35,t:1.5,f:1.5,h:.95,c:1.45,p:1.4}, turn={};
 function play(v,at,g,h,ch='d'){
+  if(v==='b'){if(!kick||kick.k!==!!kit){mkKick();kick.k=!!kit}const s=ac.createBufferSource(),a=ac.createGain();s.buffer=kick;s.playbackRate.value=turn.b=turn.b===1?.99:1;a.gain.value=g*1.75;s.connect(a);a.connect(bus[ch]);s.start(at);return}
   to=ch;if(!kit)return VOICE[v](at,g*.72,h);
   const k=v==='s'&&g>.7?'S':v,l=KIT[k],n=turn[k+h]=(turn[k+h]||0)+1,i=l.length>2&&h&&ch==='d'?(h==='L'?1:0)+2*(n%(l.length>>1)):n%l.length,s=ac.createBufferSource(),a=ac.createGain();
   s.buffer=kit;a.gain.value=g*(TRIM[k]||1);s.connect(a);a.connect(bus[ch]);s.start(at,l[i][0],l[i][1]);
@@ -144,6 +157,6 @@ async function start(st,only,again){
 }
 function stop(){
   if(!run)return;run=null;clearInterval(timer);cancelAnimationFrame(raf);vis=[];lit?.classList.remove('on');lit=null;$('play').classList.remove('beat');
-  out.gain.setValueAtTime(0,ac.currentTime);out.gain.setValueAtTime(1,ac.currentTime+.2);
+  out.gain.setValueAtTime(0,ac.currentTime);out.gain.setValueAtTime(0.75,ac.currentTime+.2);
   $('pico').setAttribute('d','M7 4l13 8-13 8z');$('play').setAttribute('aria-label','נגן');try{lock?.release()}catch{}lock=null;
 }

@@ -71,8 +71,11 @@ function drawStaff(el,st,names,only){
 let ac,out,noise,bus={},kit=null,bpm=60,run=null,timer=0,raf=0,vis=[],lock=null;const snd={d:true,c:true,o:true}, MIX0={d:70,c:70,b:70,p:70}, mix={...MIX0};
 /* kit.js: מערכת אמיתית, Virtuosity Drums, רישיון CC0. לכל צליל כמה הקלטות: [התחלה, אורך] בשניות. S מכה מודגשת, s מכה רכה */
 const KIT={S:[[0,.26],[.28,.26],[.56,.26],[.84,.26]],s:[[1.12,.2],[1.34,.2],[1.56,.2],[1.78,.2]],t:[[2.0,.42],[2.44,.42]],f:[[2.88,.55],[3.45,.55]],b:[[4.02,.26],[4.3,.26]],p:[[4.58,.15],[4.75,.15],[4.92,.15],[5.09,.15]],h:[[5.26,.14],[5.42,.14]],c:[[5.58,1.5]]};
-const kitLoad=new Promise((y,n)=>{const s=document.createElement('script');s.src='kit.js';s.onload=y;s.onerror=n;document.head.append(s)}).then(()=>new Promise((y,n)=>{
-  const d=Uint8Array.from(atob(window.KITDATA),c=>c.charCodeAt(0)).buffer,O=window.OfflineAudioContext||window.webkitOfflineAudioContext;window.KITDATA='';new O(1,1,44100).decodeAudioData(d,y,n)?.catch?.(n)})).then(b=>kit=b).catch(()=>kit=null);
+let kitLoad,kitBad=0,kitTry=0;
+/* אם הטעינה נכשלה (רשת חלשה): שלושה ניסיונות נוספים ברקע, ועוד אחד בכל לחיצה על נגן */
+function getKit(){kitBad=0;const n=kitTry++;return kitLoad=new Promise((y,no)=>{const s=document.createElement('script');s.src='kit.js'+(n?'?r='+n:'');s.onload=y;s.onerror=no;document.head.append(s)}).then(()=>new Promise((y,no)=>{
+  const d=Uint8Array.from(atob(window.KITDATA),c=>c.charCodeAt(0)).buffer,O=window.OfflineAudioContext||window.webkitOfflineAudioContext;window.KITDATA='';new O(1,1,44100).decodeAudioData(d,y,no)?.catch?.(no)})).then(b=>{kit=b}).catch(()=>{kitBad=1;if(n<3)setTimeout(()=>{if(kitBad)getKit()},3000*(n+1))})}
+getKit();
 function audio(){
   if(ac)return;ac=new (window.AudioContext||window.webkitAudioContext)();
   try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
@@ -132,6 +135,7 @@ function paint(){
 }
 async function start(st,only,again){
   audio();try{await ac.resume()}catch{}
+  if(!kit&&kitBad)getKit();
   if(!kit)await Promise.race([kitLoad,new Promise(r=>setTimeout(r,1500))]);
   run={...build(st,only),st,again,pass:0,ix:0,off:0,b:0,at:ac.currentTime+.12};vis=[];line='';
   clearInterval(timer);timer=setInterval(tick,25);tick();cancelAnimationFrame(raf);paint();

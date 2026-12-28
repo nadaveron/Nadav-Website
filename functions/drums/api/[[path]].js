@@ -36,7 +36,7 @@ async function same(a,b){const h=async s=>new Uint8Array(await crypto.subtle.dig
 export async function onRequest({request,env,params}){
   const path=[].concat(params.path||[]).join('/'), url=new URL(request.url);
   if(path==='manifest'){const k=url.searchParams.get('k')||'';
-    return json({name:'יומן רודימנטים, נדב פרידמן',short_name:'יומן רודימנטים',lang:'he',dir:'rtl',id:'/drums/',scope:'/drums/',start_url:'/drums/'+(CODE.test(k)?'?k='+k:''),display:'standalone',background_color:'#ffffff',theme_color:'#ffffff',
+    return json({name:'חדר האימונים, נדב פרידמן',short_name:'חדר האימונים',lang:'he',dir:'rtl',id:'/drums/',scope:'/drums/',start_url:'/drums/'+(CODE.test(k)?'?k='+k:''),display:'standalone',background_color:'#ffffff',theme_color:'#ffffff',
       icons:[{src:'/assets/img/icon-192.png',sizes:'192x192',type:'image/png'},{src:'/assets/img/icon-512.png',sizes:'512x512',type:'image/png'}]},200,'application/manifest+json')}
   if(request.method!=='POST')return json({error:'not found'},404);
   if(!env.DRUMS_DB)return json({error:'no database'},503);

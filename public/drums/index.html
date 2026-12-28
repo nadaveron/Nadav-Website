@@ -2,12 +2,12 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>יומן רודימנטים</title>
-<meta name="claude:search" content="יומן אימונים של נדב פרידמן לתלמידי תופים: רשימת רודימנטים לידיים ולידיים עם בס, עם כל הווריאציות. לכל תרגיל יש תווים עם R ו-L, השמעה, מטרונום ורישום טמפו, רשימה אישית לכל השבוע או לכל יום עם מחסן, ומסך מורה עם כל התלמידים ושיעורי הבית. Drum rudiment practice tracker with notation, sticking, playback, metronome, BPM log, homework and a teacher overview. רקע לבן עם חום-זהב ולוגו של עץ ותוף.">
+<title>חדר האימונים</title>
+<meta name="claude:search" content="יומן אימונים של נדב פרידמן לתלמידי תופים: יחידת יסודות עם רודימנטים לידיים ולידיים עם בס, יחידת תרגול קצב עם דפי קריאה וסולואים, ויחידת גרוב עם מקצבי פופ, רוק, פאנק, שאפל, ברזיל, סווינג ומהמזרח, עם כל הווריאציות. לכל תרגיל יש תווים עם R ו-L, השמעה, מטרונום ורישום טמפו, רשימה אישית לכל השבוע או לכל יום עם מחסן, ומסך מורה עם כל התלמידים ושיעורי הבית. Drum rudiment practice tracker with notation, sticking, playback, metronome, BPM log, homework and a teacher overview. רקע לבן עם חום-זהב ולוגו של עץ ותוף.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
-<meta name="apple-mobile-web-app-title" content="יומן רודימנטים">
+<meta name="apple-mobile-web-app-title" content="חדר האימונים">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="img/apple-touch-icon.png">
@@ -67,7 +67,7 @@ body.gate .top{background:none;border:0}body.gate .top .side{visibility:hidden}b
     <div class="side"><button id="menu" type="button">הגדרות</button><claude-share></claude-share></div></div>
   <div class="stu"><h1 id="hello">איך קוראים לך?</h1></div>
   <form id="nameform" class="line stu" hidden><input id="nm" autocomplete="off" maxlength="40" placeholder="השם שלך" aria-label="השם שלך"><button class="go">מתחילים</button></form>
-  <div class="sum stu"><ul id="week" class="days" aria-label="ימי האימון השבוע"></ul><p id="count"></p></div>
+  <div class="sum stu"><ul id="week" class="days" aria-label="ימי האימון השבוע"></ul></div>
   <div id="inst" class="stu" hidden><span id="itext"></span><span class="line"><button id="igo" type="button" class="go" hidden>התקנה</button><button id="ino" type="button">הבנתי</button></span></div>
 </div></header>
 
@@ -78,7 +78,7 @@ body.gate #gate{display:grid}
 #gmsg{color:var(--link);font-weight:600;min-height:28px}
 </style>
 <section id="gate">
-  <h1>יומן רודימנטים</h1>
+  <h1>חדר האימונים</h1>
   <form id="gform" class="line"><input id="gcode" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="הקוד האישי שלך" aria-label="הקוד האישי שלך"><button class="go">כניסה</button></form>
   <form id="tform" class="line" hidden><input id="tkey" type="password" autocomplete="current-password" placeholder="סיסמת מורה" aria-label="סיסמת מורה"><button class="go">כניסה למסך המורה</button></form>
   <p id="gmsg" role="status"></p>
@@ -152,11 +152,53 @@ main{padding-block:24px 26px}
 @media(hover:hover){.cell.has:hover{background:#dcb887}}
 .cell.due{border-color:var(--deep)}
 .cell[aria-current=true]{outline:3px solid var(--deep);outline-offset:2px}
-@media(max-width:959px){main{padding-top:20px}body.open main{padding-top:14px}body.open #left{display:none}body:not(.open) #ex{display:none}}
+#units h2{font-size:36px;margin-bottom:12px}
+.unit{display:grid;gap:4px;width:100%;text-align:start;background:#fff;border:1.5px solid var(--rule);border-radius:18px;padding:16px 18px;margin-bottom:14px;color:var(--txt);font-weight:400;line-height:1.4}
+.unit strong{display:block;font:700 34px/1.1 var(--head);color:var(--deep)}
+.unit.first{background:var(--warm);border-color:var(--tan)}
+.pin{justify-self:start;font-weight:700;font-size:15px;color:var(--link)}
+.ft2{margin-top:6px;font-weight:600;font-size:16px}
+.uh{border:0;background:none;padding:0 0 10px;text-align:start;border-radius:0;color:var(--txt);font-weight:400;line-height:1.4}
+.ur{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center;text-align:start;border:0;border-top:1px solid var(--rule);border-radius:0;background:none;padding:12px 0;color:var(--txt);font-weight:400}
+.ur b{display:block;font-size:18px}.ur em{font-style:normal;font-size:20px;color:var(--link)}
+.pips{display:flex;gap:4px;grid-column:1/-1}.pips u{flex:1;height:9px;border-radius:5px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--gold)}.pips .on{background:var(--tan);box-shadow:none}
+.pbar{grid-column:1/-1;display:block;height:9px;border-radius:5px;background:linear-gradient(var(--tan),var(--tan)) right/var(--w) 100% no-repeat #fff;box-shadow:inset 0 0 0 1.5px var(--gold)}
+.ur small{display:block;color:var(--mute);font-size:15px}.ur.more{display:block;color:var(--link);font-weight:600}
+#bank h3,.sec h3{font-size:28px;margin-bottom:8px}.fam{margin-bottom:28px}.fam p{color:var(--mute);margin-top:6px}
+.gr{display:flex;gap:8px;border-top:1px solid var(--rule);padding-block:6px}.gn{flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px;border:0;background:none;padding:6px 0;text-align:start;color:var(--txt);font-weight:400}.gn strong{font-size:20px;font-weight:600}.gn span{color:var(--mute);font-size:16px;font-weight:600}
+.star{width:48px;padding:0;display:grid;place-items:center;flex:none}.star svg,.starw svg{width:26px;height:26px;fill:none;stroke:var(--link);stroke-width:1.8;stroke-linejoin:round}[data-pin][aria-pressed=true]{background:var(--gold);border-color:var(--tan)}[data-pin][aria-pressed=true] svg{fill:var(--deep);stroke:var(--deep)}
+.starw{display:flex;align-items:center;gap:10px;margin-bottom:14px}#uni .rsel{margin-bottom:14px}#uni .ph b{color:var(--link)}#uni .wide{margin:14px 0 30px}
+.sec{margin-bottom:26px}.lvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:8px}.lvs.nums{grid-template-columns:repeat(auto-fill,minmax(50px,1fr))}
+.lvc{display:grid;align-content:space-between;gap:4px;min-height:72px;padding:9px 11px;text-align:start;background:#fff;border:1.5px solid var(--rule);border-radius:14px;color:var(--txt);box-shadow:0 2px 0 var(--rule)}.nums .lvc{text-align:center;justify-items:center;font-size:20px;min-height:66px;padding:7px 2px}
+.lvc span{display:flex;align-items:center;gap:4px;font-size:14px;color:var(--mute);min-height:18px}.lvc svg{width:18px;height:18px;fill:none;stroke:#241a11;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.lvc.done{background:var(--gold);border-color:var(--tan);box-shadow:0 2px 0 var(--tan)}.lvc.done span{color:#4d2f10}.lvc.now{border:2.5px solid var(--deep);background:var(--warm)}.lvc.due{border-color:var(--deep)}.lvc[aria-current=true]{outline:3px solid var(--deep);outline-offset:2px}
+.up{margin-bottom:12px}.ut{font-size:clamp(40px,9vw,50px)}.us{margin:4px 0 22px;color:var(--mute)}
+.pth{margin-bottom:38px}.ph{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px}.ph h3{font-size:32px;flex:1 1 0}.ph b{color:var(--link);white-space:nowrap;flex:none}
+.pth p{margin:8px 0 12px;font-size:16px;color:var(--mute)}
+.pth ol{list-style:none;margin:0;padding:0}
+.pth li{position:relative;padding-block:3px}
+.pth li::before{content:"";position:absolute;inset-inline-start:27px;top:0;bottom:0;width:4px;background:var(--rule)}
+.pth li:first-child::before{top:50%}.pth li:last-child::before{bottom:50%}.pth .done::before{background:var(--tan)}
+.pth button{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;min-height:58px;border:1.5px solid transparent;border-radius:16px;background:none;padding:5px 7px;text-align:start;color:var(--mute);font-weight:400}
+.pth button>b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;border:3px solid var(--rule);font-size:18px}
+.pth strong{display:block;font-size:19px;font-weight:600}.pth small{display:block;font-size:15px}.pth em{font-style:normal;font-weight:600;font-size:15px;color:var(--link)}
+.pth .done button{color:var(--txt)}.pth .done button>b{background:var(--tan);border-color:var(--tan)}
+.pth svg,#lvbox .okd svg{width:26px;height:26px;fill:none;stroke:#241a11;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.pth .now{padding-block:8px}.pth .now button{background:var(--warm);border-color:var(--tan);color:var(--txt);padding-block:14px}
+.pth .now button>b{background:var(--deep);border-color:var(--deep);color:#fff;font-size:21px}.pth .now strong{font:700 30px/1.1 var(--head);color:var(--deep)}.pth .now small:first-child{font-weight:700;color:var(--link)}
+@media(hover:hover){.pth button:hover{background:var(--warm)}.unit.first:hover{background:#f3e9dc}}
+.pth button[aria-current=true]{outline:3px solid var(--deep);outline-offset:1px}
+@media(max-width:959px){body:not(.v-home):not(.gate):not(.cls) .top{display:none}main{padding-top:20px}body.open main{padding-top:14px}body.open #left{display:none}body:not(.open) #ex{display:none}}
 @media(min-width:960px){main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px;align-items:start}#ex{position:sticky;top:14px;max-height:calc(100dvh - 160px);overflow:auto;padding:4px;scrollbar-color:var(--tan) transparent}#back{display:none}}
 </style>
 <main class="wrap">
-<div id="left"><section id="hw" hidden></section><section id="plan" aria-label="הרשימה שלי"></section><div class="ost" id="ostb"></div><p id="ostnote" hidden></p><section id="board" aria-label="לוח התרגילים"></section></div>
+<div id="left">
+  <div id="v-home"><section id="hw" hidden></section><section id="units" aria-label="היחידות שלי"></section></div>
+  <div id="v-basics" hidden><button type="button" class="up" data-go="">כל היחידות</button><h2 class="ut">יסודות</h2><p class="us" id="count"></p><section id="plan" aria-label="הרשימה שלי"></section><div class="ost" id="ostb"></div><p id="ostnote" hidden></p><section id="board" aria-label="לוח התרגילים"></section></div>
+  <div id="v-rhythm" hidden><button type="button" class="up" data-go="">כל היחידות</button><h2 class="ut">תרגול קצב</h2><p class="us">מסיימים עמוד, מסמנים, ועוברים לבא. שני המסלולים רצים במקביל, וכל השלבים פתוחים.</p><section id="paths"></section></div>
+  <div id="v-groove" hidden><button type="button" class="up" data-go="">כל היחידות</button><h2 class="ut">גרוב</h2><p class="us">מסמנים בכוכב את הגרובים שעובדים עליהם עכשיו. בכל גרוב ממשיכים מהשלב שבו עצרתם, ומנגנים אותו כמה דקות רצוף.</p><section id="bank"></section></div>
+  <div id="v-unit" hidden><button type="button" class="up" data-go="groove">כל הגרובים</button><section id="uni"></section></div>
+</div>
 
 <style>
 #back{margin-bottom:10px}
@@ -168,6 +210,15 @@ main{padding-block:24px 26px}
 #reps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px}
 #reps button{min-width:46px;padding:0 8px;font-size:18px}
 #reps span{margin-inline-end:4px}
+#ex:not(.lv) :is(#lvbox,#lvopt),#ex.lv :is(#vars,#vdesc,#reps,#ostx),#ex.lv:not(.sk) .key{display:none}#ex.lv #staff{margin-bottom:16px}#ex.lv #tip{margin-bottom:12px}#staff .bt[data-b]{cursor:pointer}
+#lvbox{display:grid;gap:14px;background:var(--warm);border-radius:16px;padding:16px 18px;margin-bottom:18px}
+#lvopt{display:grid;gap:8px;margin-bottom:12px}#lvopt:empty{display:none}
+.opt{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.opt span,.rsel span{font-weight:600;margin-inline-end:4px}.opt button{padding-inline:12px}.opt button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.rsel{display:flex;align-items:center;gap:8px}.rsel select{flex:1;min-height:48px;padding:6px 12px;border:1.5px solid var(--tan);border-radius:12px;background:#fff;color:var(--txt);font:600 17px var(--text)}
+#gol{margin:-10px 0 22px}#gol b{color:var(--link)}
+#lvbox .wide,#uni .wide{width:100%;min-height:54px;font-size:19px}
+.okd{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px}.okd b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--tan);animation:pop .35s}.okd button{margin-inline-start:auto;font-size:16px;white-space:nowrap;padding-inline:12px}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}}
 .staff{direction:ltr;background:#fffdfa;color:#15100b;border:1.5px solid var(--rule);border-radius:14px;padding:10px 10px 4px}
 .staff svg{display:block;width:100%;overflow:visible}
 .staff text{font-family:var(--text);font-weight:700;fill:currentColor}
@@ -194,16 +245,19 @@ summary{min-height:46px;display:flex;align-items:center;color:var(--link);font-w
 #log button{border:0}
 </style>
 <section id="ex">
-  <button id="back" type="button">חזרה ללוח</button>
+  <button id="back" type="button"></button>
   <h2 id="xname"></h2>
   <p id="tip"></p>
   <div id="vars" role="group" aria-label="וריאציות"></div>
   <p id="vdesc"></p>
   <div id="reps" role="group" aria-label="חזרות על כל שלב"><span>חזרות על כל שלב</span><button type="button" data-r="1">1</button><button type="button" data-r="2">2</button><button type="button" data-r="4">4</button><button type="button" data-r="8">8</button><button type="button" data-r="99" aria-label="אינסוף">∞</button></div>
+  <div id="lvopt"></div>
   <div class="ost" id="ostx"></div>
   <div class="staff" id="staff"></div>
   <p class="key"><b>R</b> ימין, <b>L</b> שמאל, <b>B</b> בס. אותיות קטנות הן תווי חן.</p>
+  <div id="lvbox"></div>
   <div id="hwbox"></div>
+  <p id="gol" hidden></p>
   <h3 id="ptit">ההתקדמות</h3>
   <p id="none">עוד לא נרשם טמפו לתרגיל הזה. מוצאים טמפו שבו הכול נקי, ולוחצים על הכפתור הכהה למטה.</p>
   <div id="prog">
@@ -211,7 +265,7 @@ summary{min-height:46px;display:flex;align-items:center;color:var(--link);font-w
     <div id="bars" aria-hidden="true"></div>
     <details><summary>כל הרישומים</summary><ul id="log"></ul></details>
   </div>
-  <details><summary>איפה כל תוף בתווים</summary><div class="staff" id="legend"></div></details>
+  <details class="lg"><summary>איפה כל תוף בתווים</summary><div class="staff" id="legend"></div></details>
 </section>
 </main>
 
@@ -227,6 +281,9 @@ summary{min-height:46px;display:flex;align-items:center;color:var(--link);font-w
 .tempo #tap{width:auto;padding:0 14px;font-size:16px}
 #bpm{width:80px;height:50px;min-height:0;text-align:center;background:none;border:0;border-bottom:2px solid var(--tan);border-radius:0;font:800 40px/1 var(--text);font-variant-numeric:tabular-nums;padding:0}
 #slide{width:100%;height:30px;min-height:0;padding:0;border:0;accent-color:var(--link);direction:ltr;margin:0;background:none}
+#tmr{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;font-size:16px}
+#tms{min-width:42px}#tmb{height:9px;border-radius:5px;background:linear-gradient(var(--tan),var(--tan)) right/var(--w,0%) 100% no-repeat #fff;box-shadow:inset 0 0 0 1.5px var(--gold)}#tmr.full #tmb{background:var(--deep);box-shadow:none}
+#tmg{min-height:34px;border:0;background:none;color:var(--link);font:600 16px var(--text);padding:0}
 #stage{grid-column:1/-1;display:flex;gap:8px;align-items:center;justify-content:space-between;font-weight:600}
 #stage span{text-align:center;line-height:1.2}
 .acts{grid-column:1/-1;display:flex;gap:7px}
@@ -244,7 +301,7 @@ summary{min-height:46px;display:flex;align-items:center;color:var(--link);font-w
 #mixer .off span,#mixer .off input{opacity:.45}
 #mixer button{grid-column:1/-1;justify-self:start;border:0;background:none;padding-inline:0;text-decoration:underline}
 @media(max-width:959px){.acts{flex-wrap:wrap;gap:6px}.acts button{flex:1 1 auto;padding-inline:4px;font-size:16px}.acts #save{flex-basis:100%}body:not(.open) .acts,body:not(.open) #stage,body:not(.open) #mixer{display:none}}
-@media(min-width:960px){#mixer{grid-template-columns:repeat(4,1fr) auto}#mixer button{grid-column:auto;align-self:end}#dock .wrap{grid-template-columns:auto minmax(0,1fr) auto}#save{padding-inline:22px}.mid{display:grid;gap:4px}.acts{grid-column:auto}#stage{justify-content:center}}
+@media(min-width:960px){#mixer{grid-template-columns:repeat(4,1fr) auto}#mixer button{grid-column:auto;align-self:end}#dock .wrap{grid-template-columns:auto minmax(0,1fr) auto}#dock .wrap:has(#tmr:not([hidden])){grid-template-columns:auto minmax(0,1fr) minmax(170px,.42fr) auto}#tmr{grid-column:auto;grid-template-columns:auto auto;justify-content:space-between}#tmb{grid-column:1/-1;grid-row:2}#save{padding-inline:22px}.mid{display:grid;gap:4px}.acts{grid-column:auto}#stage{justify-content:center}}
 #toast{position:fixed;inset-inline:16px;bottom:200px;margin-inline:auto;width:fit-content;max-width:calc(100% - 32px);display:flex;align-items:center;gap:6px;background:var(--txt);color:#fff;border-radius:14px;padding:2px 18px;font-weight:600;z-index:6;min-height:48px}
 #toast button{text-decoration:underline;border:0;background:none;color:var(--gold)}
 </style>
@@ -255,6 +312,7 @@ summary{min-height:46px;display:flex;align-items:center;color:var(--link);font-w
     <div class="tempo"><button type="button" data-d="-5" aria-label="פחות 5">−5</button><button type="button" data-d="-1" aria-label="פחות 1">−</button><input id="bpm" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="טמפו, פעימות בדקה"><button type="button" data-d="1" aria-label="עוד 1">+</button><button type="button" data-d="5" aria-label="עוד 5">+5</button><button type="button" id="tap">Tap</button></div>
     <input id="slide" type="range" min="30" max="260" aria-label="טמפו">
   </div>
+  <label id="tmr" hidden><b class="num" id="tms">0:00</b><i id="tmb"></i><select id="tmg" aria-label="כמה דקות רצוף"><option value="1">דקה</option><option value="2">2 דקות</option><option value="3">3 דקות</option><option value="5">5 דקות</option><option value="10">10 דקות</option><option value="15">15 דקות</option><option value="0">בלי יעד</option></select></label>
   <div class="acts"><button type="button" id="tdrum" aria-pressed="true">תופים</button><button type="button" id="tclick" aria-pressed="true">מטרונום</button><button type="button" id="tost" aria-pressed="true" hidden>אוסטינטו</button><button type="button" id="tmix" aria-expanded="false" aria-controls="mixer">מיקסר</button><button type="button" id="save"></button></div>
   <div id="mixer" role="group" aria-label="מיקסר" hidden></div>
   <div id="stage" hidden><button type="button" data-st="-1">השלב הקודם</button><span id="sname"></span><button type="button" data-st="1" class="go">השלב הבא</button></div>
@@ -285,7 +343,11 @@ dialog textarea{width:100%;height:84px;resize:vertical;margin-bottom:8px}
 </dialog>
 
 <script src="v/exercises.8f55724d4b.js" onerror="setTimeout(()=>fetch(this.src,{cache:'reload'}).finally(()=>location.reload()),5000)"></script>
-<script src="v/player.bd3b683c87.js" onerror="setTimeout(()=>fetch(this.src,{cache:'reload'}).finally(()=>location.reload()),5000)"></script>
-<script src="v/app.b5d6aafd30.js" onerror="setTimeout(()=>fetch(this.src,{cache:'reload'}).finally(()=>location.reload()),5000)"></script>
+<script src="v/player.73cdccdeac.js" onerror="setTimeout(()=>fetch(this.src,{cache:'reload'}).finally(()=>location.reload()),5000)"></script>
+<script src="v/score.6b73e8976c.js" onerror="setTimeout(()=>fetch(this.src,{cache:'reload'}).finally(()=>location.reload()),5000)"></script>
+<script src="v/pages.40a18ee400.js" onerror="setTimeout(()=>fetch(this.src,{cache:'reload'}).finally(()=>location.reload()),5000)"></script>
+<script src="v/grooves.c1c3468ba8.js" onerror="setTimeout(()=>fetch(this.src,{cache:'reload'}).finally(()=>location.reload()),5000)"></script>
+<script src="v/units.ce18468b4d.js" onerror="setTimeout(()=>fetch(this.src,{cache:'reload'}).finally(()=>location.reload()),5000)"></script>
+<script src="v/app.61c4044ea5.js" onerror="setTimeout(()=>fetch(this.src,{cache:'reload'}).finally(()=>location.reload()),5000)"></script>
 </body>
 </html>

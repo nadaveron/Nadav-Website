@@ -50,14 +50,18 @@ To run the sync locally: `GIGIM_ICS_URL=... python3 tools/sync_gigim.py`.
 
 ## Student practice app (/drums/)
 
-The rudiments journal for Nadav's drum students, at `nadavfriedman.com/drums/`. It installs to
+The practice room (חדר האימונים) for Nadav's drum students, at `nadavfriedman.com/drums/`. It installs to
 the phone's home screen, works offline, and needs no account: each student has a personal link.
 
 ```
-public/drums/exercises.js        every rudiment and variation (ids are the keys of saved logs: never rename)
-public/drums/player.js           notation, mixer channels, metronome
-public/drums/kit3.js             recorded drum kit (Virtuosity Drums, CC0), the bass drum is built in player.js; rename the file if the recordings change
-public/drums/app.js              the journal, personal lists, teacher screen, sync
+public/drums/exercises.js        unit 1, the rudiments and their variations (ids are the keys of saved logs: never rename)
+public/drums/pages.js            original reading pages and snare solos, in a short text notation
+public/drums/grooves.js          groove unit, in progress: students do not see it until grooveOpen() in app.js returns true
+public/drums/units.js            joins pages and grooves into units and stages
+public/drums/score.js            notation and playback of whole pages
+public/drums/player.js           rudiment notation, sounds, metronome, mixer channels
+public/drums/kit4.js             recorded drum kit (Virtuosity Drums, CC0), the bass drum is built in player.js; rename the file if the recordings change
+public/drums/app.js              the journal, timer, personal lists, teacher screen, sync
 functions/drums/api/[[path]].js  the server (Cloudflare Pages Function)
 ```
 

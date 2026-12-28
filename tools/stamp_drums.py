@@ -14,7 +14,7 @@ RETRY = "setTimeout(()=>fetch(this.src,{cache:'reload'}).finally(()=>location.re
 shutil.rmtree(V, ignore_errors=True)
 V.mkdir()
 page, sw, tags = (D / "index.html").read_text("utf-8"), (D / "sw.js").read_text("utf-8"), []
-for name in ("exercises", "player", "app"):
+for name in ("exercises", "player", "score", "pages", "grooves", "units", "app"):
     data = (D / f"{name}.js").read_bytes()
     new = f"v/{name}.{hashlib.sha256(data).hexdigest()[:10]}.js"
     (D / new).write_bytes(data)

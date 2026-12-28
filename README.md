@@ -65,7 +65,8 @@ It needs two settings in the Cloudflare Pages project (Settings, Production), th
 - a D1 database bound as `DRUMS_DB` (the table is created on first use)
 - a secret named `DRUMS_TEACHER_KEY`: the teacher password, at least 10 characters. Never put it in this repository.
 
-`python3 build.py` does not touch these files.
+After changing anything in `public/drums/`, run `python3 tools/stamp_drums.py`, so browsers fetch the new
+scripts at once. `python3 build.py` does not touch these files.
 
 ## Contact form
 

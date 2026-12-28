@@ -48,6 +48,25 @@ To run the sync locally: `GIGIM_ICS_URL=... python3 tools/sync_gigim.py`.
    Cloudflare or transfer the domain. Keep any email records (MX) as they are.
 4. Cancel the Squarespace site plan only after the new site is live on the domain.
 
+## Student practice app (/drums/)
+
+The rudiments journal for Nadav's drum students, at `nadavfriedman.com/drums/`. It installs to
+the phone's home screen, works offline, and needs no account: each student has a personal link.
+
+```
+public/drums/exercises.js        every rudiment and variation (ids are the keys of saved logs: never rename)
+public/drums/player.js           notation, drum sounds, metronome
+public/drums/app.js              the journal, personal lists, teacher screen, sync
+functions/drums/api/[[path]].js  the server (Cloudflare Pages Function)
+```
+
+It needs two settings in the Cloudflare Pages project (Settings, Production), then a redeploy:
+
+- a D1 database bound as `DRUMS_DB` (the table is created on first use)
+- a secret named `DRUMS_TEACHER_KEY`: the teacher password, at least 10 characters. Never put it in this repository.
+
+`python3 build.py` does not touch these files.
+
 ## Contact form
 
 Until a form service is connected, the form opens the visitor's email app. To receive

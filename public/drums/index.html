@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>יומן רודימנטים</title>
+<meta name="claude:search" content="יומן אימונים של נדב פרידמן לתלמידי תופים: רשימת רודימנטים לידיים ולידיים עם בס, עם כל הווריאציות. לכל תרגיל יש תווים עם R ו-L, השמעה, מטרונום ורישום טמפו, רשימה אישית לכל השבוע או לכל יום עם מחסן, ומסך מורה עם כל התלמידים ושיעורי הבית. Drum rudiment practice tracker with notation, sticking, playback, metronome, BPM log, homework and a teacher overview. רקע לבן עם חום-זהב ולוגו של עץ ותוף.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-title" content="יומן רודימנטים">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700;800&family=Cormorant+Garamond:wght@600;700&display=swap">
+<style>
+/* המותג של nadavfriedman.com בגרסה בהירה לעבודה: לבן, חום-זהב של הלוגו וחום כהה. כותרות בפונטים של האתר, טקסט וכפתורים ב-Assistant */
+@font-face{font-family:"Hebrew Serif";src:url("fonts/shofar-hebrew-regular.woff2") format("woff2");font-weight:400 500;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
+@font-face{font-family:"Hebrew Serif";src:url("fonts/shofar-hebrew-demibold.woff2") format("woff2");font-weight:600 700;font-display:swap;unicode-range:U+0590-05FF,U+FB1D-FB4F}
+:root{color-scheme:light;--bg:#fff;--warm:#f8f2ea;--tan:#c8a47e;--gold:#e6c79f;--deep:#5c3b1a;--link:#7d5122;--txt:#241a11;--mute:#74675a;--rule:#e5dacb;
+--head:"Cormorant Garamond","Hebrew Serif",serif;--text:Assistant,"Arial Hebrew",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding:16px 0 230px;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.5 var(--text);overflow-x:clip;padding-bottom:215px}
+h1,h2,h3{font-family:var(--head);font-weight:700;line-height:1.1;margin:0;color:var(--deep);font-variant-numeric:lining-nums}
+.num{font-weight:700;font-variant-numeric:tabular-nums}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;padding:4px 16px;border-radius:12px;border:1px solid var(--rule);background:#fff;color:var(--link);font-weight:600;line-height:1.2;transition:background .12s,border-color .12s,transform .08s}
+button:active{transform:scale(.97)}
+button.go{background:var(--deep);border-color:var(--deep);color:#fff;font-weight:700}
+@media(hover:hover){button:hover{border-color:var(--tan);background:var(--warm)}button.go:hover{background:#44290f}}
+input,textarea{min-height:46px;padding:8px 14px;border:1.5px solid #a8957f;border-radius:12px;background:#fff;font-size:17px}
+::placeholder{color:var(--mute);opacity:1}
+:focus-visible{outline:3px solid var(--tan);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{width:100%;max-width:1240px;margin-inline:auto;padding-inline:max(16px,4vw)}
+.line{display:flex;gap:8px;flex-wrap:wrap}.line input{flex:1 1 170px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--warm);border-bottom:1px solid var(--rule)}
+.top .wrap{padding-block:12px 20px;display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.bar .side{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.bar .side:last-child{justify-content:flex-end}
+.bar button{white-space:nowrap;padding-inline:12px;font-size:16px}
+.bar img{width:70px;height:auto;display:block;filter:brightness(.8) saturate(1.15)}
+.top h1{font-size:clamp(36px,8vw,54px);overflow-wrap:anywhere}
+#nameform{max-width:460px;flex-wrap:nowrap}
+.sum{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
+.sum p{font-weight:600}
+.days{display:flex;gap:7px;list-style:none;margin:0;padding:0}
+.days li{width:40px;text-align:center;color:var(--mute);font-weight:600;font-size:15px}
+.days b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:2px solid var(--gold);background:#fff;margin-bottom:2px;font:700 16px/1 var(--text);color:var(--txt)}
+.days .did b{background:var(--tan);border-color:var(--tan)}
+.days .today span{color:var(--txt);border-bottom:3px solid var(--tan);padding-inline:4px}
+#inst{display:flex;gap:10px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#fff;border:1px solid var(--rule);border-radius:14px;padding:10px 14px}
+@media(max-width:959px){body.open .top{display:none}}
+body.cls .stu,body.gate .stu,body.gate #dock,body.cls #dock{display:none}
+body.gate .top{background:none;border:0}body.gate .top .side{visibility:hidden}body.gate .bar img{width:150px;margin-top:3vh}
+</style>
+<header class="top"><div class="wrap">
+  <div class="bar"><div class="side"><button id="toclass" type="button" class="stu">כל התלמידים</button></div>
+    <img src="img/mark.webp" width="200" height="240" alt="נדב פרידמן">
+    <div class="side"><button id="menu" type="button">הגדרות</button><claude-share></claude-share></div></div>
+  <div class="stu"><h1 id="hello">איך קוראים לך?</h1></div>
+  <form id="nameform" class="line stu" hidden><input id="nm" autocomplete="off" maxlength="40" placeholder="השם שלך" aria-label="השם שלך"><button class="go">מתחילים</button></form>
+  <div class="sum stu"><ul id="week" class="days" aria-label="ימי האימון השבוע"></ul><p id="count"></p></div>
+  <div id="inst" class="stu" hidden><span id="itext"></span><span class="line"><button id="igo" type="button" class="go" hidden>התקנה</button><button id="ino" type="button">הבנתי</button></span></div>
+</div></header>
+
+<style>
+#gate{display:none;text-align:center;max-width:460px;margin:2vh auto 0;gap:18px;padding-inline:16px}
+body.gate #gate{display:grid}
+#gate h1{font-size:46px}#gate input{text-align:center;width:100%;direction:ltr;font-size:20px;min-height:54px}#gate .go{width:100%;min-height:54px;font-size:19px}
+#gmsg{color:var(--link);font-weight:600;min-height:28px}
+</style>
+<section id="gate">
+  <h1>יומן רודימנטים</h1>
+  <form id="gform" class="line"><input id="gcode" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="הקוד האישי שלך" aria-label="הקוד האישי שלך"><button class="go">כניסה</button></form>
+  <form id="tform" class="line" hidden><input id="tkey" type="password" autocomplete="current-password" placeholder="סיסמת מורה" aria-label="סיסמת מורה"><button class="go">כניסה למסך המורה</button></form>
+  <p id="gmsg" role="status"></p>
+  <button id="gsw" type="button">אני המורה</button>
+</section>
+
+<style>
+#class{display:none;padding-block:24px 60px}
+body.cls #class{display:block}body.cls main,body.gate main{display:none!important}
+#class h1{font-size:clamp(36px,8vw,54px)}
+#csumm{margin:4px 0 20px;font-size:18px}
+#cadd{max-width:560px;margin-bottom:22px}
+#roster{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+#roster li{display:grid;grid-template-columns:minmax(0,1.3fr) auto minmax(0,1fr) auto;gap:8px 24px;align-items:center;background:var(--warm);border-radius:16px;padding:14px 18px}
+#roster .nm{border:0;padding:0;background:none;text-align:start;font:700 30px/1.1 var(--head);color:var(--deep)}
+@media(hover:hover){#roster .nm:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}}
+#roster .days{gap:5px}#roster .days li{display:block;padding:0;width:26px;font-size:14px;background:none;border-radius:0}
+#roster .days b{width:26px;height:26px;font-size:14px}
+#roster .st{font-size:16px;line-height:1.4}#roster .st b{color:var(--link)}
+#roster .late{color:#a3300f;font-weight:600}
+@media(max-width:760px){#roster li{grid-template-columns:minmax(0,1fr) auto}#roster .days{grid-column:1/-1;grid-row:2}#roster .st{grid-column:1}#roster li>button:last-child{justify-self:end}}
+</style>
+<section id="class" class="wrap">
+  <h1>התלמידים שלי</h1>
+  <p id="csumm"></p>
+  <form id="cadd" class="line"><input id="newname" maxlength="40" autocomplete="off" placeholder="שם של תלמיד חדש" aria-label="שם של תלמיד חדש"><button class="go">הוספת תלמיד</button></form>
+  <ul id="roster"></ul>
+</section>
+
+<style>
+main{padding-block:24px 26px}
+#hw{background:var(--warm);border-radius:16px;padding:14px 18px 6px;margin-bottom:28px}
+#hw h2{font-size:30px;margin-bottom:4px}
+#hw button{width:100%;border:0;border-top:1px solid var(--rule);border-radius:0;background:none;padding:10px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;text-align:start;color:var(--txt);line-height:1.3}
+#hw i{grid-column:1/-1;height:8px;border-radius:4px;background:linear-gradient(var(--tan),var(--tan)) right/var(--w) 100% no-repeat #fff;box-shadow:inset 0 0 0 1px var(--rule)}
+#hw b{color:var(--link)}
+#plan{margin-bottom:26px}
+#plan h2{font-size:36px;margin-bottom:10px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--warm);border-radius:14px;padding:4px}
+.seg button{border-color:transparent;background:none;padding-inline:8px}
+.seg button[aria-pressed=true]{background:#fff;border-color:var(--tan);color:var(--txt);box-shadow:0 1px 4px #5c3b1a22}
+.dsel{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:8px}
+.dsel button{padding:6px 0;min-height:56px;font-size:18px;line-height:1.15;display:grid;justify-items:center;align-content:center}
+.dsel small{font-size:14px;font-weight:600;color:var(--mute)}
+.dsel .now{border-color:var(--tan);border-width:2px}
+.dsel button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}.dsel button[aria-pressed=true] small{color:var(--gold)}
+#plan p{margin-top:10px;color:var(--mute);font-size:16px}
+.rh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:5px}
+.out{border:0;color:var(--mute);font-size:15px;padding:0 10px;flex:none;margin-inline-end:-10px}
+.store{background:var(--warm);border-radius:16px;padding:16px 18px 6px;margin-top:36px}
+.store ul{list-style:none;margin:0;padding:0}
+.store li{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--rule);padding-block:6px}
+.store .nm{border:0;background:none;padding:0;text-align:start;color:var(--txt);font-size:17px}
+.store small{display:block;font-size:14px;font-weight:400;color:var(--mute)}
+#board h2{font-size:36px;margin:0 0 10px}#board .store h2{font-size:30px;margin:0 0 6px}
+#board h2:not(:first-child){margin-top:36px}
+.row{padding:12px 0 16px;border-top:1px solid var(--rule)}
+.row h3{font-size:27px}
+.cells{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.cell{display:grid;align-content:space-between;gap:3px;text-align:start;padding:8px 11px;min-height:78px;background:#fff;border:1.5px solid var(--rule);border-radius:14px;line-height:1.2;font-size:15px;color:var(--txt);box-shadow:0 2px 0 var(--rule)}
+.cell .num{font-size:28px;line-height:1;color:#b3a18c}
+.cell em{font-style:normal;font-weight:700;color:var(--link)}
+.cell.has{background:var(--gold);border-color:var(--tan);box-shadow:0 2px 0 var(--tan)}.cell.has .num{color:var(--txt)}.cell.has em{color:#4d2f10}
+@media(hover:hover){.cell.has:hover{background:#dcb887}}
+.cell.due{border-color:var(--deep)}
+.cell[aria-current=true]{outline:3px solid var(--deep);outline-offset:2px}
+@media(max-width:959px){main{padding-top:20px}body.open main{padding-top:14px}body.open #left{display:none}body:not(.open) #ex{display:none}}
+@media(min-width:960px){main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:44px;align-items:start}#ex{position:sticky;top:14px;max-height:calc(100dvh - 160px);overflow:auto;padding:4px;scrollbar-color:var(--tan) transparent}#back{display:none}}
+</style>
+<main class="wrap">
+<div id="left"><section id="hw" hidden></section><section id="plan" aria-label="הרשימה שלי"></section><section id="board" aria-label="לוח התרגילים"></section></div>
+
+<style>
+#back{margin-bottom:10px}
+#ex h2{font-size:clamp(36px,8vw,48px)}
+#tip{margin:6px 0 14px;max-width:62ch}
+#vars{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
+#vars button[aria-pressed=true],#reps button[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+#vdesc{margin:0 0 12px;font-weight:600}
+#reps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:12px}
+#reps button{min-width:46px;padding:0 8px;font-size:18px}
+#reps span{margin-inline-end:4px}
+.staff{direction:ltr;background:#fffdfa;color:#15100b;border:1.5px solid var(--rule);border-radius:14px;padding:10px 10px 4px}
+.staff svg{display:block;width:100%;overflow:visible}
+.staff text{font-family:var(--text);font-weight:700;fill:currentColor}
+.staff .L{fill:#b34700}
+.staff .lab{fill:#7d5122}
+.staff .tup{font-style:italic}
+.staff .col{fill:none}.staff .on .col{fill:#f0c07a}.staff .on text{fill:#15100b}
+.staff.inf .bt{opacity:.3;cursor:pointer}.staff.inf .bt.cs{opacity:1}
+.key{margin:10px 0 24px;font-size:15px;color:var(--mute)}.key b{color:var(--txt)}.key b:nth-of-type(2){color:#b34700}
+#hwbox{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;background:var(--warm);border-radius:14px;padding:10px 14px;margin-bottom:24px}
+#hwbox p b{color:var(--link)}
+#ex h3{font-size:29px;margin-bottom:8px}
+.figs{display:flex;gap:30px;margin-bottom:12px;font-weight:600}
+.figs .num{display:block;font-size:42px;line-height:1.05}
+#bars{display:flex;gap:6px;align-items:end;height:150px;margin:0 0 12px;direction:ltr}
+#bars div{flex:1;max-width:64px;height:100%;display:flex;flex-direction:column;justify-content:end;text-align:center;font-size:14px;font-weight:600;line-height:1.25}
+#bars i{display:block;background:#eadccb;border-radius:6px 6px 0 0;margin-block:3px}
+#bars .top1 i{background:var(--tan)}
+details{border-top:1px solid var(--rule);padding-block:4px}
+summary{min-height:46px;display:flex;align-items:center;color:var(--link);font-weight:600;cursor:pointer}
+#log{list-style:none;margin:0;padding:0}
+#log li{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--rule)}
+#log button{border:0}
+</style>
+<section id="ex">
+  <button id="back" type="button">חזרה ללוח</button>
+  <h2 id="xname"></h2>
+  <p id="tip"></p>
+  <div id="vars" role="group" aria-label="וריאציות"></div>
+  <p id="vdesc"></p>
+  <div id="reps" role="group" aria-label="חזרות על כל שלב"><span>חזרות על כל שלב</span><button type="button" data-r="1">1</button><button type="button" data-r="2">2</button><button type="button" data-r="4">4</button><button type="button" data-r="8">8</button><button type="button" data-r="99" aria-label="אינסוף">∞</button></div>
+  <div class="staff" id="staff"></div>
+  <p class="key"><b>R</b> ימין, <b>L</b> שמאל, <b>B</b> בס. אותיות קטנות הן תווי חן.</p>
+  <div id="hwbox"></div>
+  <h3>ההתקדמות</h3>
+  <p id="none">עוד לא נרשם טמפו לתרגיל הזה. מוצאים טמפו שבו הכול נקי, ולוחצים על הכפתור הכהה למטה.</p>
+  <div id="prog">
+    <div class="figs"><div><span class="num" id="fb"></span>שיא</div><div><span class="num" id="fl"></span>פעם אחרונה</div><div><span class="num" id="ff"></span>בהתחלה</div></div>
+    <div id="bars" aria-hidden="true"></div>
+    <details><summary>כל הרישומים</summary><ul id="log"></ul></details>
+  </div>
+  <details><summary>איפה כל תוף בתווים</summary><div class="staff" id="legend"></div></details>
+</section>
+</main>
+
+<style>
+#dock{position:fixed;inset:auto 0 0 0;background:#fff;border-top:1px solid var(--rule);box-shadow:0 -6px 24px #5c3b1a1c;z-index:5}
+#dock .wrap{padding-block:10px 12px;display:grid;gap:5px 14px;grid-template-columns:auto minmax(0,1fr);align-items:center}
+#play{width:72px;height:72px;border-radius:50%;background:var(--tan);border:0;color:#241a11;padding:0;display:grid;place-items:center}
+@media(hover:hover){#play:hover{background:#bb946b}}
+#play svg{width:32px;height:32px;fill:currentColor}
+#play.beat{box-shadow:0 0 0 6px var(--gold)}
+.tempo{display:flex;align-items:center;justify-content:space-between;gap:6px;direction:ltr}
+.tempo button{font-size:20px;font-weight:700;padding:0;width:46px;background:var(--warm)}
+.tempo #tap{width:auto;padding:0 14px;font-size:16px}
+#bpm{width:80px;height:50px;min-height:0;text-align:center;background:none;border:0;border-bottom:2px solid var(--tan);border-radius:0;font:800 40px/1 var(--text);font-variant-numeric:tabular-nums;padding:0}
+#slide{width:100%;height:30px;min-height:0;padding:0;border:0;accent-color:var(--link);direction:ltr;margin:0;background:none}
+#stage{grid-column:1/-1;display:flex;gap:8px;align-items:center;justify-content:space-between;font-weight:600}
+#stage span{text-align:center;line-height:1.2}
+.acts{grid-column:1/-1;display:flex;gap:7px}
+.acts button{white-space:nowrap;padding-inline:13px}
+.acts button[aria-pressed=true]{border-color:var(--tan);background:var(--gold);color:#3b2509}
+.acts button[aria-pressed=false]{text-decoration:line-through;color:var(--mute)}
+.acts #save{flex:1;background:var(--deep);border-color:var(--deep);color:#fff;font-weight:700;font-size:18px;min-height:50px;text-decoration:none}
+@media(hover:hover){.acts #save:hover{background:#44290f}}
+@media(max-width:959px){body:not(.open) .acts,body:not(.open) #stage{display:none}}
+@media(min-width:960px){#dock .wrap{grid-template-columns:auto minmax(0,1fr) minmax(0,1fr)}.mid{display:grid;gap:4px}.acts{grid-column:auto}#stage{justify-content:center}}
+#toast{position:fixed;inset-inline:16px;bottom:200px;margin-inline:auto;width:fit-content;max-width:calc(100% - 32px);display:flex;align-items:center;gap:6px;background:var(--txt);color:#fff;border-radius:14px;padding:2px 18px;font-weight:600;z-index:6;min-height:48px}
+#toast button{text-decoration:underline;border:0;background:none;color:var(--gold)}
+</style>
+<div id="toast" role="status" hidden><span></span><button type="button" id="undo">ביטול</button></div>
+<div id="dock" role="region" aria-label="מטרונום"><div class="wrap">
+  <button id="play" type="button" aria-label="נגן"><svg viewBox="0 0 24 24"><path id="pico" d="M7 4l13 8-13 8z"/></svg></button>
+  <div class="mid">
+    <div class="tempo"><button type="button" data-d="-5" aria-label="פחות 5">−5</button><button type="button" data-d="-1" aria-label="פחות 1">−</button><input id="bpm" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="טמפו, פעימות בדקה"><button type="button" data-d="1" aria-label="עוד 1">+</button><button type="button" data-d="5" aria-label="עוד 5">+5</button><button type="button" id="tap">Tap</button></div>
+    <input id="slide" type="range" min="30" max="260" aria-label="טמפו">
+  </div>
+  <div class="acts"><button type="button" id="tdrum" aria-pressed="true">תופים</button><button type="button" id="tclick" aria-pressed="true">מטרונום</button><button type="button" id="save"></button></div>
+  <div id="stage" hidden><button type="button" data-st="-1">השלב הקודם</button><span id="sname"></span><button type="button" data-st="1" class="go">השלב הבא</button></div>
+</div></div>
+
+<style>
+dialog{width:min(520px,calc(100% - 24px));max-height:calc(100dvh - 32px);overflow:auto;border:0;border-radius:20px;background:#fff;color:var(--txt);padding:20px;box-shadow:0 20px 60px #241a1155}
+dialog::backdrop{background:#241a1180}
+dialog h2{font-size:36px}dialog h3{font-size:26px;margin:22px 0 6px}
+dialog p{margin:0 0 10px}
+.dh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+dialog textarea{width:100%;height:84px;resize:vertical;margin-bottom:8px}
+#mycode{font-weight:700;font-size:24px;letter-spacing:.06em;color:var(--link);direction:ltr;display:inline-block}
+#dmsg{position:sticky;bottom:-20px;margin:12px -20px -20px;padding:14px 20px;background:var(--txt);color:#fff;font-weight:600}#dmsg:empty{display:none}
+</style>
+<dialog id="dlg" aria-labelledby="dt">
+  <div class="dh"><h2 id="dt">הגדרות</h2><button type="button" id="dclose">סגירה</button></div>
+  <div data-for="student"><h3>הקוד האישי</h3><p><span id="mycode"></span></p><p id="sync1"></p></div>
+  <div data-for="teacher" data-one><h3>קישור אישי לתלמיד</h3><p>הקישור פותח את היומן של התלמיד בלי הרשמה ובלי סיסמה, אז שולחים אותו רק לתלמיד או להורים.</p><button type="button" class="go" id="clink">העתקת הקישור</button><p id="sync2" style="margin-top:10px"></p></div>
+  <div data-for="local teacher" data-one><h3>השם ביומן</h3><div class="line"><input id="ren" maxlength="40" autocomplete="off" aria-label="שינוי השם"><button type="button" id="rens">שמירת השם</button><button type="button" id="delst">מחיקת היומן</button></div></div>
+  <div data-for="local teacher student" data-one><h3>סיכום כטקסט</h3><p>מעתיק את כל השיאים, מוכן להדבקה בוואטסאפ.</p><button type="button" class="go" id="csum">העתקת סיכום</button></div>
+  <div data-for="local"><h3>גיבוי ומעבר למכשיר אחר</h3><p id="where"></p>
+    <div class="line" data-for="local" data-one style="margin-bottom:10px"><button type="button" class="go" id="ccode">העתקת קוד גיבוי</button></div>
+    <textarea id="paste" dir="ltr" aria-label="קוד גיבוי" placeholder="RUD1..."></textarea>
+    <button type="button" id="imp">טעינת יומן מקוד</button></div>
+  <div data-for="student teacher"><h3>המכשיר הזה</h3><button type="button" id="logout">יציאה מהיומן</button></div>
+  <p id="dmsg" role="status"></p>
+</dialog>
+
+<script src="exercises.js"></script>
+<script src="player.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

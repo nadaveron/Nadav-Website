@@ -122,9 +122,9 @@ function bassNote(m,at,len){if(!bassB){const R=44100,n=R*1.4|0,y=new Float32Arra
     for(let i=0;i<n;i++)y[i]/=pk;bassB=ac.createBuffer(1,n,R);bassB.getChannelData(0).set(y)}
   const s=ac.createBufferSource(),a=ac.createGain();s.buffer=bassB;s.playbackRate.value=Math.pow(2,(m-STR)/12);a.gain.setValueAtTime(.34,at);a.gain.setValueAtTime(.34,at+len*.86);a.gain.linearRampToValueAtTime(0,at+len);s.connect(a);a.connect(bus.c);s.start(at);s.stop(at+len+.02)}
 function hit(e,at,b){
-  if(e.k){if(snd.d){for(let k=e.fl||0;k>0;k--)play('s',Math.max(ac.currentTime,at-.034*k),.22,swap(e.k[0][2]||'R'));
-      if(e.rn){const[n,d]=e.rn,w=d*60/bpm/n;for(let j=0;j<n;j++)play('s',at+w*j,.34,(j>>1)%2?swap(e.k[0][2]):e.k[0][2])}else e.k.forEach(([v,g,h])=>play(v,at,g,h))}
-    vis.push({at,i:e.i});return}
+  if(e.k){if(snd.d){for(let k=e.fl||0;k>0;k--)play('s',Math.max(ac.currentTime,at-.034*k),.22*(e.lv||1),swap(e.k[0][2]||'R'));
+      if(e.rn){const[n,d,a,z]=e.rn,w=d*60/bpm/n;for(let j=0;j<n;j++)play('s',at+w*j,.34*(a+(z-a)*j/n),(j>>1)%2?swap(e.k[0][2]):e.k[0][2])}else e.k.forEach(([v,g,h])=>play(v,at,g,h))}
+    if(e.i!==undefined)vis.push({at,i:e.i});return}
   if(e.c!==undefined&&run?.walk){if(snd.c)bassNote(run.walk[Math.round(b)%run.walk.length],at,60/bpm);vis.push({at,q:1});return}
   if(e.c!==undefined){to='c';if(snd.c)tone(at,e.c?.33:.21,.045,e.c?1900:1250,e.c?1800:1200,'square',.02);vis.push({at,q:1});return}
   if(e.o){if(snd.o)play(e.o,at,e.o==='b'?1.2:1,'',e.o);return}

@@ -322,18 +322,5 @@ window.CONCERTS = [
     "note": "",
     "title_he": "פרלה",
     "city_he": "להבות הבשן"
-  },
-  {
-    "date": "2026-09-29",
-    "time": "",
-    "title": "Itai Armon Ensemble",
-    "project": "",
-    "venue": "",
-    "city": "Mamshit",
-    "tickets": "",
-    "info": "",
-    "note": "",
-    "title_he": "האנסמבל של איתי ארמון",
-    "city_he": "ממשית"
   }
 ];

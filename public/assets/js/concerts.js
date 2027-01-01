@@ -36,6 +36,18 @@ window.CONCERTS = [
     "title_he": "האנסמבל של איתי ארמון"
   },
   {
+    "date": "2027-01-08",
+    "time": "",
+    "title": "Itai Armon Ensemble",
+    "project": "",
+    "venue": "",
+    "city": "",
+    "tickets": "",
+    "info": "",
+    "note": "",
+    "title_he": "האנסמבל של איתי ארמון"
+  },
+  {
     "date": "2027-01-06",
     "time": "",
     "title": "Bombaras",
@@ -309,18 +321,5 @@ window.CONCERTS = [
     "city_he": "יבנאל",
     "note_he": "אירוע פרטי",
     "note_es": "Evento privado"
-  },
-  {
-    "date": "2026-09-30",
-    "time": "",
-    "title": "Perla",
-    "project": "",
-    "venue": "",
-    "city": "Lehavot HaBashan",
-    "tickets": "",
-    "info": "",
-    "note": "",
-    "title_he": "פרלה",
-    "city_he": "להבות הבשן"
   }
 ];

@@ -2,7 +2,7 @@
 const INF=99;
 
 /* ---------- תווים ---------- */
-const SP=[0,56,38,32,30,26,24,22,20.5,,,,20.5], BL=[0,0,1,1,2,2,2,2,3,,,,3], POS={c:-8,h:-4,r:0,t:4,s:12,x:12,f:20,b:28}, CC='currentColor';
+const SP=[0,56,38,32,30,26,24,22,20.5,,,,20.5], BL=[0,0,1,1,2,2,2,2,3,,,,3], POS={c:-8,h:-4,r:0,t:4,m:8,s:12,x:12,f:20,b:28}, CC='currentColor';
 const NS=(t,a,c='')=>'<'+t+Object.entries(a).map(([k,v])=>` ${k}="${v}"`).join('')+'>'+c+'</'+t+'>';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const drawRest=(d,x,y,L,dot)=>d>.6?L(`M${x-2} ${y-9}l4.5 6q-4.5 3 1 8q-6-1.5-2 4.5`,1.8):dot(x-2.5,y-4)+(d<.3?dot(x-3.5,y+1):'')+L(`M${x-2.5} ${y-3.5}q3 .5 5-2l-3.5 12`,1.3);
@@ -109,12 +109,13 @@ const VOICE={s:(t,g,h)=>{nz(t,g*.75,.13,'highpass',h==='L'?1500:1800);tone(t,g*.
   p:(t,g)=>{nz(t,g*.75,.045,'bandpass',6200);nz(t,g*.35,.02,'highpass',9000);tone(t,g*.12,.03,420,300,'square',.02)},h:(t,g)=>{nz(t,g*.7,g>.8?.1:.05,'highpass',7500);nz(t,g*.25,.03,'bandpass',4200)},c:(t,g)=>{nz(t,g*.5,.9,'highpass',5200);nz(t,g*.3,.25,'bandpass',3400)}};
 /* איזון בין ההקלטות עצמן */
 const TRIM={s:1.4,S:1.35,t:1.5,f:1.5,h:.95,c:1.45,p:1.4,r:1.05,o:.85,x:1.25}, turn={};
-function play(v,at,g,h,ch='d'){
+function play(v,at,g,h,ch='d',rate=1){
+  if(v==='k'){play('x',at,g*.85,h,ch,1.35);play('s',at,g*.6,h,ch);return} /* מקל על מקל: נקישת עץ בהירה עם תגובה של הסנר */
   if(v==='b'){if(!kick||kick.k!==!!kit){mkKick();kick.k=!!kit}const s=ac.createBufferSource(),a=ac.createGain();s.buffer=kick;s.playbackRate.value=turn.b=turn.b===1?.99:1;a.gain.value=g*1.75;s.connect(a);a.connect(bus[ch]);s.start(at);return}
   to=ch;if(v==='w'){nz(at,g*.5,.06+.08*g,'bandpass',3600);nz(at,g*.3,.05,'highpass',7000);return} /* מברשת */
-  if(!kit)return VOICE[{r:'h',o:'h',x:'p'}[v]||v](at,g*.72,h);
-  const k=v==='s'&&g>.7?'S':v,l=KIT[k],n=turn[k+h]=(turn[k+h]||0)+1,i=l.length>2&&h&&ch==='d'?(h==='L'?1:0)+2*(n%(l.length>>1)):n%l.length,s=ac.createBufferSource(),a=ac.createGain();
-  s.buffer=kit;a.gain.value=g*(TRIM[k]||1);s.connect(a);a.connect(bus[ch]);s.start(at,l[i][0],l[i][1]);
+  if(!kit)return VOICE[{r:'h',o:'h',x:'p',m:'t'}[v]||v](at,g*.72,h);
+  const k=v==='s'&&g>.7?'S':v==='m'?'t':v,l=KIT[k],n=turn[k+h]=(turn[k+h]||0)+1,i=l.length>2&&h&&ch==='d'?(h==='L'?1:0)+2*(n%(l.length>>1)):n%l.length,s=ac.createBufferSource(),a=ac.createGain();
+  s.buffer=kit;if(v==='m')s.playbackRate.value=.8;else if(rate!==1)s.playbackRate.value=rate;a.gain.value=g*(TRIM[k]||1);s.connect(a);a.connect(bus[ch]);s.start(at,l[i][0],l[i][1]);
 }
 /* ווקינג: צליל קונטרבס מצטבר מצלילים עליונים, תו אחד לכל רבע */
 let bassB=null;const STR=36;

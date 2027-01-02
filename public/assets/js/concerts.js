@@ -306,20 +306,5 @@ window.CONCERTS = [
     "note": "",
     "title_he": "האנסמבל של איתי ארמון",
     "city_he": "ראש פינה"
-  },
-  {
-    "date": "2026-10-01",
-    "time": "",
-    "title": "Itai Armon Ensemble",
-    "project": "",
-    "venue": "",
-    "city": "Yavne'el",
-    "tickets": "",
-    "info": "",
-    "note": "Private event",
-    "title_he": "האנסמבל של איתי ארמון",
-    "city_he": "יבנאל",
-    "note_he": "אירוע פרטי",
-    "note_es": "Evento privado"
   }
 ];
